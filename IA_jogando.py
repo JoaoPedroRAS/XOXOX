@@ -37,15 +37,15 @@ from numba import njit
 # Configuração
 # ------------------------------------------------------------------------------
 CAMINHO_PESOS = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "checkpoint_gnn_ciclo_10.pt"
+    os.path.dirname(os.path.abspath(__file__)), "pesos_finais.pt"
 )
 if not os.path.exists(CAMINHO_PESOS):
     # fallback: pasta de onde o script foi rodado
-    _alt = os.path.join(os.getcwd(), "checkpoint_gnn_ciclo_10.pt")
+    _alt = os.path.join(os.getcwd(), "pesos_finais.pt")
     if os.path.exists(_alt):
         CAMINHO_PESOS = _alt
 
-NOME_ARQUIVO = "checkpoint_gnn_ciclo_10.pt"   # só usado nas mensagens de erro
+NOME_ARQUIVO = "pesos_finais.pt"   # só usado nas mensagens de erro
 
 SIMULACOES_MCTS = 400        # mais que no treino (160): aqui não há pressa
 ULTIMO_LANCE_MCTS = 15       # MCTS até o lance 15; do 16 em diante, minimax exato
